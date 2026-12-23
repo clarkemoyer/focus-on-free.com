@@ -205,7 +205,7 @@ export const siteConfig: SiteConfig = {
     'Providing unbiased advice about the current and planned systems your company uses. We provide you with honest feedback, both good and bad.',
   shortDescription:
     'Providing unbiased advice about the current and planned systems your company uses. We provide you with honest feedback, both good and bad.',
-  url: 'https://clarkemoyer.github.io',
+  url: 'https://focus-on-free.com',
   twitterHandle: '',
   contactEmail: 'clarkemoyer@focus-on-free.com',
   keywords: ['Focus on Free'],
