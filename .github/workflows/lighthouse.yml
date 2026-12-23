@@ -28,26 +28,56 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
 
       - name: Setup Node.js
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
-          cache: 'npm'
+          cache: 'pnpm'
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
+
+      - name: Determine base path
+        id: basepath
+        # Match deploy.yml: custom-domain deploys (public/CNAME present)
+        # serve from root with empty basePath; subpath-only deploys use
+        # /<repo-name>. Lighthouse must audit the same URL structure the
+        # production deploy uses or it'll measure 404 pages.
+        run: |
+          if [ -s "public/CNAME" ]; then
+            echo "value=" >> "$GITHUB_OUTPUT"
+          else
+            echo "value=/${GITHUB_REPOSITORY#*/}" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Build site
-        run: npm run build
+        run: pnpm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /FFC_Single_Page_Template
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.basepath.outputs.value }}
+
+      - name: Prepare Lighthouse URLs
+        run: |
+          BASE_PATH="${{ steps.basepath.outputs.value }}"
+          if [ -n "$BASE_PATH" ]; then
+            repo_name="${BASE_PATH#/}"
+            rm -rf .lighthouseci-dist
+            mkdir -p ".lighthouseci-dist/$repo_name"
+            cp -R out/. ".lighthouseci-dist/$repo_name/"
+            jq --arg base_path "$BASE_PATH" \
+              '.ci.collect.staticDistDir = "./.lighthouseci-dist" | .ci.collect.url |= map(sub("http://localhost"; "http://localhost" + $base_path))' \
+              lighthouserc.json > lighthouserc.runtime.json
+            mv lighthouserc.runtime.json lighthouserc.json
+          fi
 
       - name: Run Lighthouse CI
-        run: |
-          npm install -g @lhci/cli
-          lhci autorun
+        # @lhci/cli is a devDependency, already installed above — no global
+        # install needed (pnpm add -g would also require PNPM_HOME on runners).
+        run: pnpm exec lhci autorun
         env:
           LHCI_GITHUB_APP_TOKEN: ${{ secrets.LHCI_GITHUB_APP_TOKEN }}
 

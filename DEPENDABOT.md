@@ -1,6 +1,6 @@
 # Dependabot Configuration Guide
 
-This document provides comprehensive information about GitHub Dependabot configuration and usage for the FFC Single Page Template project.
+This document provides comprehensive information about GitHub Dependabot configuration and usage for the FFC Footer-Only Template project.
 
 ## Overview
 
@@ -81,6 +81,10 @@ updates:
     labels:
       - 'dependencies'
       - 'npm'
+    ignore:
+      - dependency-name: 'eslint'
+        update-types:
+          - 'version-update:semver-major'
     groups:
       production-dependencies:
         dependency-type: 'production'
@@ -103,6 +107,20 @@ updates:
     labels:
       - 'dependencies'
       - 'github-actions'
+
+  # Docker ecosystem (OSS Scanner base image, .oss-scanner/Dockerfile)
+  - package-ecosystem: 'docker'
+    directory: '/.oss-scanner'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '09:00'
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: 'ci'
+      include: 'scope'
+    labels:
+      - 'dependencies'
 ```
 
 ### Configuration Options Explained
@@ -203,7 +221,7 @@ To get full Dependabot functionality, you need to enable features in your reposi
 2. **Review the Code Changes**
    - Click on **Files changed** tab
    - For `package.json`: Verify version numbers
-   - For `package-lock.json`: Usually safe to trust Dependabot
+   - For `pnpm-lock.yaml`: Usually safe to trust Dependabot
    - For GitHub Actions: Review workflow file changes
 
 3. **Check CI/CD Status**
@@ -306,9 +324,9 @@ You can interact with Dependabot by commenting on its pull requests:
 2. **Test locally**:
    ```bash
    gh pr checkout <PR_NUMBER>  # Check out the Dependabot PR
-   npm install                  # Install new dependencies
-   npm run dev                  # Test the application
-   npm test                     # Run tests
+   pnpm install                  # Install new dependencies
+   pnpm run dev                  # Test the application
+   pnpm test                     # Run tests
    ```
 3. **Fix compatibility issues** in a separate commit on the PR
 4. **Ignore the version** if it's too breaking:
@@ -415,7 +433,7 @@ groups:
 
 **Fix**:
 
-- Validate YAML: `npx js-yaml .github/dependabot.yml`
+- Validate YAML: `pnpm dlx js-yaml .github/dependabot.yml`
 - Enable in settings if disabled
 - Check for network/permission issues
 
@@ -473,7 +491,7 @@ Dependabot doesn't auto-merge by default in this configuration. To enable auto-m
 1. **Review security updates promptly** - Within 24-48 hours
 2. **Test security patches** - Even security updates can break things
 3. **Monitor advisory database** - Check GitHub Security Advisories regularly
-4. **Use `npm audit`** - Run locally to catch issues early
+4. **Use `pnpm audit`** - Run locally to catch issues early
 5. **Keep all dependencies updated** - Outdated deps = security risk
 6. **Review transitive dependencies** - Vulnerabilities can be deep in the tree
 
@@ -513,7 +531,7 @@ Valid reasons to ignore or delay updates:
 
 ### Related Tools
 
-- [npm audit](https://docs.npmjs.com/cli/v10/commands/npm-audit)
+- [pnpm audit](https://pnpm.io/cli/audit)
 - [CodeQL](https://codeql.github.com/)
 - [Snyk](https://snyk.io/)
 
@@ -538,7 +556,7 @@ For issues or questions about Dependabot:
 ---
 
 **Configuration Version**: 1.0  
-**Last Updated**: 2025-12-03  
-**Repository**: FreeForCharity/FFC_Single_Page_Template  
-**Node.js**: 20.x (validated with v20.19.6)  
+**Last Updated**: 2026-07-19  
+**Repository**: FreeForCharity/FFC-IN-Footer_Only_Template  
+**Node.js**: 24.x (validated with v24.18.0)  
 **Maintained By**: FreeForCharity Team

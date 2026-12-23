@@ -79,31 +79,31 @@ CI - Build and Test-refs/pull/87/merge exists
    - Status: ✅ Working correctly
    - Current behavior: Cancels in-progress runs when new commits pushed
 
-2. **CodeQL Advanced** (`.github/workflows/codeql.yml`)
-   - Runs: Security scanning for JavaScript/TypeScript
-   - Status: ✅ Working correctly
-
-3. **Deploy to GitHub Pages** (`.github/workflows/deploy.yml`)
+2. **Deploy to GitHub Pages** (`.github/workflows/deploy.yml`)
    - Runs: Builds and deploys to GitHub Pages
    - Status: ✅ Working correctly
 
-4. **Lighthouse CI** (`.github/workflows/lighthouse.yml`)
+3. **Lighthouse CI** (`.github/workflows/lighthouse.yml`)
    - Runs: Performance audits after deployment
    - Status: ✅ Working correctly
+
+4. **Other workflows**: `drift-check.yml`, `oss-scanner-image.yml`, `phantom-revert-guard.yml`, `post-deploy-smoke.yml`, `scorecard.yml`, `security-audit.yml`, `security-txt-expiry.yml`
+
+CodeQL is not a workflow file here: it runs via GitHub code scanning **default setup** (checks "Analyze (javascript-typescript)" and "Analyze (actions)").
 
 ### Current Project Health
 
 ```bash
 # Build Status
-✅ npm run build        # ~30 seconds, 12 pages generated
+✅ pnpm run build        # ~30 seconds, 12 pages generated
 
 # Code Quality
-✅ npm run lint         # 16 expected warnings (documented as acceptable)
-✅ npm run format:check # Formatting verified
+✅ pnpm run lint         # 16 expected warnings (documented as acceptable)
+✅ pnpm run format:check # Formatting verified
 
 # Testing
-✅ npm test            # 26 unit tests passing
-✅ npm run test:e2e    # E2E tests passing (after build)
+✅ pnpm test            # 26 unit tests passing
+✅ pnpm run test:e2e    # E2E tests passing (after build)
 ```
 
 ## How to Address Copilot Suggestions
