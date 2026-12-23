@@ -21,7 +21,7 @@
 Contact: mailto:clarkemoyer@focus-on-free.com
 Expires: 2027-12-31T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://clarkemoyer.github.io/focus-on-free.com/.well-known/security.txt
-Canonical: https://clarkemoyer.github.io/focus-on-free.com/security.txt
-Policy: https://clarkemoyer.github.io/focus-on-free.com/vulnerability-disclosure-policy
-Acknowledgments: https://clarkemoyer.github.io/focus-on-free.com/security-acknowledgements
+Canonical: https://focus-on-free.com/.well-known/security.txt
+Canonical: https://focus-on-free.com/security.txt
+Policy: https://focus-on-free.com/vulnerability-disclosure-policy
+Acknowledgments: https://focus-on-free.com/security-acknowledgements
