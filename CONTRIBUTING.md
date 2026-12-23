@@ -170,8 +170,7 @@ This approach helps you:
 
 Start by exploring the live Free For Charity website:
 
-- **Production Site:** [https://ffcworkingsite1.org](https://ffcworkingsite1.org)
-- **GitHub Pages:** [https://freeforcharity.github.io/FFC_Single_Page_Template/](https://freeforcharity.github.io/FFC_Single_Page_Template/)
+- **Live Site (GitHub Pages):** [https://ffcworkingsite1.org/FFC-IN-Footer_Only_Template/](https://ffcworkingsite1.org/FFC-IN-Footer_Only_Template/)
 
 #### Step 2: Comprehensive Evaluation
 
@@ -272,7 +271,7 @@ After creating your review issue:
 
 You can create a new reviewer onboarding issue directly using this link:
 
-[**Create Reviewer Onboarding Issue**](https://github.com/FreeForCharity/FFC_Single_Page_Template/issues/new?assignees=&labels=documentation%2Creview%2Conboarding&template=reviewer-onboarding.md)
+[**Create Reviewer Onboarding Issue**](https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template/issues/new?assignees=&labels=documentation%2Creview%2Conboarding&template=reviewer-onboarding.md)
 
 ### Tips for a Great Review
 
@@ -333,9 +332,9 @@ Starting your contribution journey with a fresh review:
 
 ### Ready to Review?
 
-1. Visit [https://ffcworkingsite1.org](https://ffcworkingsite1.org)
+1. Visit [https://ffcworkingsite1.org/FFC-IN-Footer_Only_Template/](https://ffcworkingsite1.org/FFC-IN-Footer_Only_Template/)
 2. Explore thoroughly and take notes
-3. [Create your review issue](https://github.com/FreeForCharity/FFC_Single_Page_Template/issues/new?assignees=&labels=documentation%2Creview%2Conboarding&template=reviewer-onboarding.md)
+3. [Create your review issue](https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template/issues/new?assignees=&labels=documentation%2Creview%2Conboarding&template=reviewer-onboarding.md)
 4. Report individual issues you discover
 5. Engage with the team on your findings
 
@@ -347,8 +346,8 @@ Starting your contribution journey with a fresh review:
 
 ### Prerequisites
 
-- **Node.js**: Version 20.x (validated with v20.19.6)
-- **npm**: Package manager (comes with Node.js)
+- **Node.js**: Version 24.x (validated with v24.18.0)
+- **pnpm**: Package manager (via Corepack; version pinned in `package.json` `packageManager`)
 - **Git**: Version control
 - **Code Editor**: We recommend VS Code with the following extensions:
   - ESLint
@@ -362,26 +361,26 @@ Starting your contribution journey with a fresh review:
 2. **Clone your fork**:
 
    ```bash
-   git clone https://github.com/YOUR_USERNAME/FFC_Single_Page_Template.git
-   cd FFC_Single_Page_Template
+   git clone https://github.com/YOUR_USERNAME/FFC-IN-Footer_Only_Template.git
+   cd FFC-IN-Footer_Only_Template
    ```
 
 3. **Add upstream remote**:
 
    ```bash
-   git remote add upstream https://github.com/FreeForCharity/FFC_Single_Page_Template.git
+   git remote add upstream https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template.git
    ```
 
 4. **Install dependencies**:
 
    ```bash
-   npm install
+   pnpm install
    ```
 
 5. **Start the development server**:
 
    ```bash
-   npm run dev
+   pnpm run dev
    ```
 
    Visit http://localhost:3000 to see the site running locally.
@@ -392,16 +391,16 @@ Run the following commands to ensure everything is working:
 
 ```bash
 # Run linting
-npm run lint
+pnpm run lint
 
 # Run unit tests
-npm test
+pnpm test
 
 # Build the project
-npm run build
+pnpm run build
 
 # Run E2E tests (requires build first)
-npm run test:e2e
+pnpm run test:e2e
 ```
 
 ---
@@ -435,10 +434,10 @@ Branch naming conventions:
 2. **Test your changes** locally:
 
    ```bash
-   npm run lint        # Check for linting errors
-   npm test           # Run unit tests
-   npm run build      # Ensure it builds successfully
-   npm run test:e2e   # Run E2E tests
+   pnpm run lint        # Check for linting errors
+   pnpm test           # Run unit tests
+   pnpm run build      # Ensure it builds successfully
+   pnpm run test:e2e   # Run E2E tests
    ```
 
 3. **Commit your changes** with clear, descriptive messages (see [Commit Message Guidelines](#commit-message-guidelines))
@@ -456,9 +455,9 @@ Before submitting a pull request:
 1. **Run all tests**:
 
    ```bash
-   npm test              # Unit tests
-   npm run test:coverage # Check test coverage
-   npm run test:e2e     # E2E tests
+   pnpm test              # Unit tests
+   pnpm run test:coverage # Check test coverage
+   pnpm run test:e2e     # E2E tests
    ```
 
 2. **Test manually**:
@@ -469,8 +468,8 @@ Before submitting a pull request:
 
 3. **Verify the build**:
    ```bash
-   npm run build
-   npm run preview
+   pnpm run build
+   pnpm run preview
    ```
 
 ---
@@ -563,10 +562,8 @@ describe('ComponentName', () => {
 
 ### Test Coverage Goals
 
-- **Current**: 26 unit tests passing (4 test suites)
-- **Minimum**: 5% overall coverage (current threshold)
-- **Target**: 15-20% coverage for initial implementation
-- **Long-term goal**: 50%+ coverage
+- **Current**: Jest unit tests in `__tests__/`; run `pnpm test` (or `pnpm run test:coverage`)
+- **Enforced minimum**: branches 80%, functions/lines/statements 90% global (`coverageThreshold` in `jest.config.js`, checked in CI by `pnpm run test:coverage`)
 
 ---
 
@@ -643,16 +640,16 @@ git commit -m "feat: implement user authentication
 
 ```bash
 # Fix formatting issues
-npm run format
+pnpm run format
 
 # Check linting
-npm run lint
+pnpm run lint
 
 # If you need to bypass hooks in an emergency (NOT RECOMMENDED)
 git commit --no-verify -m "your message"
 ```
 
-**Note**: Husky git hooks are automatically installed when you run `npm install`.
+**Note**: Husky git hooks are automatically installed when you run `pnpm install`.
 
 ---
 
@@ -663,9 +660,9 @@ git commit --no-verify -m "your message"
 1. **Ensure all tests pass**:
 
    ```bash
-   npm run lint
-   npm test
-   npm run test:e2e
+   pnpm run lint
+   pnpm test
+   pnpm run test:e2e
    ```
 
 2. **Update documentation** if needed:
@@ -676,8 +673,8 @@ git commit --no-verify -m "your message"
 3. **Verify the build works**:
 
    ```bash
-   npm run build
-   npm run preview
+   pnpm run build
+   pnpm run preview
    ```
 
 4. **Commit all changes** with proper commit messages
@@ -754,7 +751,7 @@ docs: update contributing guidelines
 
 ### GitHub Issues
 
-- Report bugs and request features through [GitHub Issues](https://github.com/FreeForCharity/FFC_Single_Page_Template/issues)
+- Report bugs and request features through [GitHub Issues](https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template/issues)
 - Search existing issues before creating a new one
 - Provide clear, detailed information
 - Use issue templates when available

@@ -1,12 +1,14 @@
 # Technical Debt
 
+> **Historical snapshot.** This document was inherited from the FFC Single Page template (`FFC-IN-FFC_Single_Page_Template`) and reflects that repository as of December 2025. Components, files, and integrations it names may not exist in this repository (`FFC-IN-Footer_Only_Template`).
+
 **Document Purpose:** This document tracks backend and React application technical debt - code quality issues, security vulnerabilities, component fixes, and internal application improvements that are hidden from users but important for maintainability.
 
 **Scope:** This document covers technical items that affect the **internal workings** of the React application, not user-facing features. For UI/UX enhancements and user-visible improvements, see [SITE_IMPROVEMENTS.md](./SITE_IMPROVEMENTS.md).
 
 **Last Updated:** December 2025  
 **Status:** Active Tracking  
-**Repository:** FreeForCharity/FFC_Single_Page_Template
+**Repository:** FreeForCharity/FFC-IN-FFC_Single_Page_Template
 
 ---
 
@@ -138,7 +140,7 @@ The project has **1 React Hooks ESLint warning** remaining after recent refactor
 
 ### Current Status (December 2025)
 
-The project has **4 low severity vulnerabilities** identified by npm audit:
+The project has **4 low severity vulnerabilities** identified by pnpm audit:
 
 #### 1. tmp Package Vulnerabilities (4 low severity)
 
@@ -155,7 +157,7 @@ The project has **4 low severity vulnerabilities** identified by npm audit:
 
 **Available Fixes:**
 
-- `npm audit fix --force` - May introduce breaking changes to Lighthouse CI
+- `pnpm audit --fix` - May introduce breaking changes to Lighthouse CI
 - Wait for Lighthouse CI to update their dependencies
 
 **Current Decision:** Monitor via Dependabot, low priority to fix manually
@@ -189,16 +191,16 @@ This critical vulnerability in Next.js has been resolved by upgrading to version
 
 ```bash
 # Check for vulnerabilities
-npm audit
+pnpm audit
 
 # View details
-npm audit --json
+pnpm audit --json
 
-# Attempt automatic fix (use with caution)
-npm audit fix
+# Attempt automatic fix — writes overrides to package.json (use with caution)
+pnpm audit --fix
 
-# Fix including breaking changes (test thoroughly first!)
-npm audit fix --force
+# Review the added overrides, then apply them
+pnpm install
 ```
 
 **Response Protocol:**
@@ -223,7 +225,7 @@ npm audit fix --force
 - **Scope:** GitHub Actions workflow dependencies
 - **Strategy:** Grouped updates for easier review
 
-**Current Dependabot PRs:** Check [Pull Requests tab](https://github.com/FreeForCharity/FFC_Single_Page_Template/pulls)
+**Current Dependabot PRs:** Check [Pull Requests tab](https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template/pulls)
 
 ### Pending Dependency Updates
 
@@ -255,7 +257,7 @@ These are internal code quality improvements that don't affect user experience:
 
 - **TypeScript Strict Mode**: Enable additional strict flags for better type safety
 - **Import Organization**: Add eslint-plugin-import for consistent import sorting
-- **npm audit CI Integration**: Add automated npm audit checks with failure threshold
+- **pnpm audit CI Integration**: Add automated pnpm audit checks with failure threshold
 
 **Priority:** Low  
 **Impact:** Improves code maintainability and catches bugs earlier

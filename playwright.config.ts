@@ -49,6 +49,15 @@ function findChromiumExecutable(): string | undefined {
  */
 export default defineConfig({
   testDir: './tests',
+  testMatch: [
+    'footer-only.spec.ts',
+    'social-links.spec.ts',
+    'copyright.spec.ts',
+    'cookie-consent.spec.ts',
+    'google-tag-manager.spec.ts',
+    'security-metadata.spec.ts',
+    'policy-pages.spec.ts',
+  ],
   // Run tests in parallel for better performance
   fullyParallel: true,
   // Fail the build on CI if you accidentally left test.only in the source code
@@ -80,11 +89,21 @@ export default defineConfig({
         },
       },
     },
+    {
+      name: 'mobile-chrome',
+      testMatch: ['footer-only.spec.ts', 'copyright.spec.ts', 'policy-pages.spec.ts'],
+      use: {
+        ...devices['Pixel 5'],
+        launchOptions: {
+          executablePath: findChromiumExecutable(),
+        },
+      },
+    },
   ],
 
   // Run local dev server before starting the tests
   webServer: {
-    command: 'npm run preview',
+    command: 'pnpm run preview',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
     timeout: 120 * 1000,

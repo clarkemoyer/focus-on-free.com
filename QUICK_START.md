@@ -1,6 +1,6 @@
 # Quick Start Guide
 
-Get up and running with the FFC Single Page Template in 5 minutes.
+Get up and running with the FFC Footer-Only Template in 5 minutes.
 
 > **Using this as a template?** See [TEMPLATE_USAGE.md](./TEMPLATE_USAGE.md) for complete setup instructions including GitHub settings configuration.
 
@@ -8,8 +8,8 @@ Get up and running with the FFC Single Page Template in 5 minutes.
 
 ## Prerequisites
 
-- **Node.js 20.x** - [Download here](https://nodejs.org/)
-- **npm** (comes with Node.js)
+- **Node.js 24.x** - [Download here](https://nodejs.org/)
+- **pnpm** (via Corepack; version pinned in `package.json` `packageManager`)
 - **Git** - [Download here](https://git-scm.com/)
 
 ## 5-Minute Setup
@@ -17,14 +17,14 @@ Get up and running with the FFC Single Page Template in 5 minutes.
 ### 1. Clone the Repository (30 seconds)
 
 ```bash
-git clone https://github.com/FreeForCharity/FFC_Single_Page_Template.git
-cd FFC_Single_Page_Template
+git clone https://github.com/FreeForCharity/FFC-IN-Footer_Only_Template.git
+cd FFC-IN-Footer_Only_Template
 ```
 
 ### 2. Install Dependencies (17 seconds)
 
 ```bash
-npm install
+pnpm install
 ```
 
 **Expected output**: 1000+ packages installed successfully
@@ -32,12 +32,12 @@ npm install
 ### 3. Start Development Server (1 second)
 
 ```bash
-npm run dev
+pnpm run dev
 ```
 
 **Open**: [http://localhost:3000](http://localhost:3000)
 
-**Expected**: Site loads with FFC homepage
+**Expected**: Site loads with team section, header, and footer
 
 ### 4. Verify Setup (2 minutes)
 
@@ -45,16 +45,16 @@ Run tests to ensure everything works:
 
 ```bash
 # Lint code (2 seconds)
-npm run lint
+pnpm run lint
 
 # Run unit tests (3 seconds)
-npm test
+pnpm test
 
 # Build for production (20 seconds)
-npm run build
+pnpm run build
 ```
 
-**Expected**: All checks pass with 0 errors (8 warnings about `<img>` tags and React hooks are expected)
+**Expected**: All checks pass with 0 errors (2 warnings about `<img>` tags are expected for static export)
 
 ---
 
@@ -64,59 +64,59 @@ npm run build
 
 ```bash
 # Start dev server with hot reload
-npm run dev
+pnpm run dev
 
 # Start on different port
-PORT=3001 npm run dev
+PORT=3001 pnpm run dev
 ```
 
 ### Code Quality
 
 ```bash
 # Format code with Prettier
-npm run format
+pnpm run format
 
 # Check formatting without changes
-npm run format:check
+pnpm run format:check
 
 # Lint code with ESLint
-npm run lint
+pnpm run lint
 ```
 
 ### Testing
 
 ```bash
 # Run unit tests
-npm test
+pnpm test
 
 # Run tests in watch mode (for development)
-npm run test:watch
+pnpm run test:watch
 
 # Run tests with coverage report
-npm run test:coverage
+pnpm run test:coverage
 
 # Run E2E tests with Playwright
-npm run test:e2e
+pnpm run test:e2e
 
 # Run E2E tests in headed mode (see browser)
-npm run test:e2e:headed
+pnpm run test:e2e:headed
 
 # Open Playwright UI
-npm run test:e2e:ui
+pnpm run test:e2e:ui
 ```
 
 ### Building & Previewing
 
 ```bash
 # Build for production
-npm run build
+pnpm run build
 
 # Preview production build locally
-npm run preview
+pnpm run preview
 # Opens at http://localhost:3000
 
 # Check for broken links (requires build first)
-npm run check-links
+pnpm run check-links
 ```
 
 ### Git Workflow
@@ -140,42 +140,52 @@ git push origin feature/your-feature-name
 ## Project Structure (Quick Reference)
 
 ```
-FFC_Single_Page_Template/
+FFC-IN-Footer_Only_Template/
 ├── src/
 │   ├── app/
-│   │   ├── layout.tsx          # Root layout with metadata
-│   │   ├── page.tsx            # Homepage
-│   │   └── globals.css         # Global styles
-│   ├── components/             # All UI components
-│   │   ├── Header/             # Navigation header
-│   │   ├── Footer/             # Footer component
-│   │   ├── CookieConsent/      # Cookie consent banner
-│   │   └── ...                 # 80+ other components
+│   │   ├── layout.tsx              # Root layout with metadata
+│   │   ├── page.tsx                # Homepage (team section)
+│   │   ├── globals.css             # Global styles
+│   │   ├── home-page/              # Homepage wrapper
+│   │   ├── cookie-policy/          # Cookie Policy page
+│   │   ├── donation-policy/        # Donation Policy page
+│   │   ├── privacy-policy/         # Privacy Policy page
+│   │   ├── terms-of-service/       # Terms of Service page
+│   │   └── ...                     # Other policy pages
+│   ├── components/
+│   │   ├── header/                 # Navigation header
+│   │   ├── footer/                 # Footer component
+│   │   ├── cookie-consent/         # Cookie consent banner
+│   │   ├── google-tag-manager/     # Analytics integration
+│   │   ├── home-page/              # Team section
+│   │   └── ui/                     # TeamMemberCard
 │   ├── lib/
-│   │   └── assetPath.ts        # GitHub Pages asset helper
-│   └── data/                   # Static content data
-├── public/                     # Static assets (images, icons)
-├── tests/                      # Playwright E2E tests
-├── __tests__/                  # Jest unit tests
-├── .github/workflows/          # CI/CD workflows
-└── [config files]              # Next.js, ESLint, etc.
+│   │   ├── assetPath.ts            # GitHub Pages asset helper
+│   │   ├── fonts.ts                # Font configuration
+│   │   └── siteMetadata.ts         # SEO metadata
+│   └── data/                       # Team member data (JSON)
+├── public/                         # Static assets (images, icons)
+├── tests/                          # Playwright E2E tests
+├── __tests__/                      # Jest unit tests
+├── .github/workflows/              # CI/CD workflows
+└── [config files]                  # Next.js, ESLint, etc.
 ```
 
 ---
 
 ## Key Files to Know
 
-| File                     | Purpose                               |
-| ------------------------ | ------------------------------------- |
-| `src/app/page.tsx`       | Homepage content                      |
-| `src/app/layout.tsx`     | Site-wide layout and metadata         |
-| `src/components/Header/` | Navigation and mobile menu            |
-| `src/components/Footer/` | Footer with links and copyright       |
-| `next.config.ts`         | Next.js configuration (static export) |
-| `tailwind.config.ts`     | Tailwind CSS configuration            |
-| `package.json`           | Dependencies and scripts              |
-| `.prettierrc.json`       | Prettier formatting rules             |
-| `commitlint.config.js`   | Commit message format rules           |
+| File                             | Purpose                                  |
+| -------------------------------- | ---------------------------------------- |
+| `src/app/page.tsx`               | Homepage content (team section)          |
+| `src/app/layout.tsx`             | Site-wide layout and metadata            |
+| `src/components/footer/`         | Footer with contact, social, policies    |
+| `src/components/header/`         | Navigation and mobile menu               |
+| `src/components/cookie-consent/` | GDPR cookie consent system               |
+| `src/lib/siteMetadata.ts`        | SEO metadata (Open Graph, Twitter Cards) |
+| `src/data/team/`                 | Team member JSON data files              |
+| `tests/test.config.ts`           | E2E test configuration (customize here)  |
+| `next.config.ts`                 | Next.js configuration (static export)    |
 
 ---
 
@@ -188,59 +198,33 @@ No environment variables are required for local development. The site works out 
 ```bash
 # .env.local (create if needed)
 
-# Optional: Set to 'production' to enable search engine indexing
-NEXT_PUBLIC_SITE_ENV=development
-
 # Optional: Override base path for deployment testing
 NEXT_PUBLIC_BASE_PATH=
-
-# Optional: Google Tag Manager ID
-NEXT_PUBLIC_GTM_ID=
 ```
+
+The Google Tag Manager ID is not an environment variable; it is set in `src/lib/analytics.config.ts`.
 
 ---
 
 ## Making Your First Change
 
-### 1. Edit Homepage Content
+### 1. Update Team Member Data
 
-Open `src/app/page.tsx` and find the hero section:
+Edit a team member JSON file in `src/data/team/`:
 
-```tsx
-<h1 className="text-4xl font-bold">Free For Charity</h1>
-```
-
-Change the text, save, and see it update instantly in your browser!
-
-### 2. Add a New Component
-
-Create `src/components/MyComponent/index.tsx`:
-
-```tsx
-export default function MyComponent() {
-  return (
-    <div className="p-4 bg-blue-500 text-white rounded-lg">
-      <h2>My New Component</h2>
-      <p>This is my first component!</p>
-    </div>
-  )
+```json
+{
+  "name": "Jane Doe",
+  "role": "Executive Director",
+  "linkedinUrl": "https://www.linkedin.com/in/jane-doe/"
 }
 ```
 
-Import and use it in `src/app/page.tsx`:
+`name` and `role` are required; `linkedinUrl` is optional (see `src/data/team.ts`).
 
-```tsx
-import MyComponent from '../components/MyComponent'
+### 2. Update Footer Content
 
-export default function Home() {
-  return (
-    <>
-      <MyComponent />
-      {/* ... rest of page */}
-    </>
-  )
-}
-```
+Edit `src/lib/site.config.ts` to update contact information and social media links; the footer in `src/components/footer/index.tsx` reads from it.
 
 ### 3. Write a Test
 
@@ -261,7 +245,7 @@ describe('MyComponent', () => {
 Run the test:
 
 ```bash
-npm test MyComponent
+pnpm test MyComponent
 ```
 
 ---
@@ -270,97 +254,40 @@ npm test MyComponent
 
 ### Port Already in Use
 
-**Problem**: `Error: listen EADDRINUSE: address already in use :::3000`
-
-**Solution**:
-
 ```bash
-# Kill process on port 3000
-npx kill-port 3000
-
+pnpm dlx kill-port 3000
 # Or use a different port
-PORT=3001 npm run dev
+PORT=3001 pnpm run dev
 ```
 
 ### Build Fails
 
-**Problem**: `npm run build` fails
-
-**Solution**:
-
 ```bash
-# Clear Next.js cache
 rm -rf .next
-
-# Reinstall dependencies
-rm -rf node_modules package-lock.json
-npm install
-
-# Try building again
-npm run build
+rm -rf node_modules pnpm-lock.yaml
+pnpm install
+pnpm run build
 ```
 
-### Tests Fail
-
-**Problem**: Unit tests fail with React warnings
-
-**Solution**: Check if you're using React hooks correctly. Warnings about `act(...)` are common and can usually be ignored if tests pass.
-
-**Problem**: E2E tests fail
-
-**Solution**:
+### E2E Tests Fail
 
 ```bash
-# Reinstall Playwright browsers
-npx playwright install --with-deps chromium
-
-# Run tests again
-npm run test:e2e
-```
-
-### Pre-commit Hooks Not Running
-
-**Problem**: Git commits succeed without running checks
-
-**Solution**:
-
-```bash
-# Reinstall Husky hooks
-npm run prepare
-
-# Try committing again
-git commit -m "test: verify hooks work"
+pnpm exec playwright install --with-deps chromium
+pnpm run test:e2e
 ```
 
 ### Module Not Found Errors
 
-**Problem**: `Cannot find module '@/components/...'`
-
-**Solution**: The `@` alias points to `src/`. Make sure:
-
-1. File paths are correct
-2. TypeScript can resolve the path (check `tsconfig.json`)
-3. Restart your editor/terminal
+The `@` alias points to `src/`. Make sure file paths are correct and restart your editor/terminal.
 
 ---
 
 ## Next Steps
 
-Now that you're set up, check out:
-
-- **[CONTRIBUTING.md](./CONTRIBUTING.md)** - How to contribute to the project
+- **[CONTRIBUTING.md](./CONTRIBUTING.md)** - How to contribute
 - **[TESTING.md](./TESTING.md)** - Detailed testing guide
-- **[CODE_QUALITY.md](./CODE_QUALITY.md)** - Code quality standards
-- **[RESPONSIVE_DESIGN.md](./RESPONSIVE_DESIGN.md)** - Responsive design guide
 - **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Deployment instructions
-
----
-
-## Getting Help
-
-- **Issues**: [GitHub Issues](https://github.com/FreeForCharity/FFC_Single_Page_Template/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/FreeForCharity/FFC_Single_Page_Template/discussions)
-- **Documentation**: Check the `*.md` files in the repository root
+- **[TEMPLATE_USAGE.md](./TEMPLATE_USAGE.md)** - Complete template setup guide
 
 ---
 
@@ -368,34 +295,20 @@ Now that you're set up, check out:
 
 ```bash
 # Development
-npm run dev                 # Start dev server
-npm run build               # Build for production
-npm run preview             # Preview production build
+pnpm run dev                 # Start dev server
+pnpm run build               # Build for production
+pnpm run preview             # Preview production build
 
 # Quality Checks
-npm run lint                # Lint code
-npm run format              # Format code
-npm run format:check        # Check formatting
+pnpm run lint                # Lint code
+pnpm run format              # Format code
+pnpm run format:check        # Check formatting
 
 # Testing
-npm test                    # Run unit tests
-npm run test:watch          # Watch mode
-npm run test:coverage       # With coverage
-npm run test:e2e            # E2E tests
-npm run test:e2e:headed     # E2E with browser
-npm run check-links         # Check for broken links
-
-# Other
-npm install                 # Install dependencies
-npm run prepare             # Setup git hooks
+pnpm test                    # Run unit tests
+pnpm run test:watch          # Watch mode
+pnpm run test:coverage       # With coverage
+pnpm run test:e2e            # E2E tests
+pnpm run test:e2e:headed     # E2E with browser
+pnpm run check-links         # Check for broken links
 ```
-
----
-
-**Welcome to FFC Single Page Template! Happy coding! 🚀**
-
----
-
-**Last Updated**: 2025-12-03  
-**Version**: 0.1.0  
-**Node.js**: 20.x (validated with v20.19.6)
